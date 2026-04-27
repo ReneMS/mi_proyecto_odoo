@@ -1,0 +1,40 @@
+# ============================================
+# .gitignore — Proyecto Odoo con Docker
+# ============================================
+
+# Variables de entorno (secretos)
+.env
+
+# Backups de base de datos
+backups/*.sql
+backups/*.dump
+backups/*.zip
+
+# Datos de volúmenes Docker
+pgdata/
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# IDE / Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# Logs
+*.log

@@ -1,0 +1,19 @@
+# docker-compose.prod.yml — Override de Producción (VPS con Nginx)
+# Uso: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  web:
+    image: odoo:18.0
+    ports:
+      - "127.0.0.1:8069:8069"   # Solo accesible desde localhost (Nginx lo expone)
+      - "127.0.0.1:8072:8072"   # Websocket / live chat
+    restart: always
+    environment:
+      - HOST=db
+      - USER=${POSTGRES_USER}
+      - PASSWORD=${POSTGRES_PASSWORD}
+      - PROXY_MODE=True         # Necesario detrás de proxy inverso
+
+  db:
+    ports: []  # No exponer PostgreSQL al exterior
+    restart: always

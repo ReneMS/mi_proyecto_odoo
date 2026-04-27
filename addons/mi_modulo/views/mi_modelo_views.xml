@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista de lista (tree) -->
+    <record id="mi_modelo_view_tree" model="ir.ui.view">
+        <field name="name">mi.modelo.tree</field>
+        <field name="model">mi.modelo</field>
+        <field name="arch" type="xml">
+            <list string="Mis Registros" decoration-info="state == 'draft'" decoration-success="state == 'done'" decoration-danger="state == 'cancelled'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista de formulario -->
+    <record id="mi_modelo_view_form" model="ir.ui.view">
+        <field name="name">mi.modelo.form</field>
+        <field name="model">mi.modelo</field>
+        <field name="arch" type="xml">
+            <form string="Mi Registro">
+                <header>
+                    <button name="action_confirm" string="Confirmar" type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_done" string="Hecho" type="object"
+                            class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="Cancelar" type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_draft" string="Volver a Borrador" type="object"
+                            invisible="state not in ('cancelled',)"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Nombre del registro..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="description" placeholder="Escribe una descripción..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda -->
+    <record id="mi_modelo_view_search" model="ir.ui.view">
+        <field name="name">mi.modelo.search</field>
+        <field name="model">mi.modelo</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Registros">
+                <field name="name"/>
+                <filter string="Borrador" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmado" name="filter_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Hecho" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Archivados" name="filter_inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Fecha" name="group_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="mi_modelo_action" model="ir.actions.act_window">
+        <field name="name">Mis Registros</field>
+        <field name="res_model">mi.modelo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ¡Crea tu primer registro!
+            </p>
+            <p>
+                Haz clic en el botón "Nuevo" para crear un registro.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menú -->
+    <menuitem id="mi_modulo_menu_root"
+              name="Mi Módulo"
+              sequence="100"/>
+    <menuitem id="mi_modulo_menu_main"
+              name="Mis Registros"
+              parent="mi_modulo_menu_root"
+              action="mi_modelo_action"
+              sequence="10"/>
+</odoo>
